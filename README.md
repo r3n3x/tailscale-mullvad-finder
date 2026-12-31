@@ -6,7 +6,7 @@ Find, test and select the Mullvad exit nodes available to this Mac through Tails
 
 This project began as a Tailscale adaptation of **[Mullvad Server Finder by Lichiel Cruz](https://github.com/Lichiel/Mullvad-Server-Finder)**. This distribution contains the separately implemented Tailscale interface and tools. See [Origins and credits](#origins-and-credits). This is an independent project, unaffiliated with Mullvad or Tailscale.
 
-**[Version 1.1.0](https://github.com/r3n3x/tailscale-mullvad-finder/releases/tag/v1.1.0)** · [Install](#install-and-launch) · [Update an existing installation](#update-troubleshoot-or-remove)
+**[Version 1.1.1](https://github.com/r3n3x/tailscale-mullvad-finder/releases/tag/v1.1.1)** · [Install](#install-and-launch) · [Update an existing installation](#update-troubleshoot-or-remove)
 
 Upgrading from the original Tk interface? Quit the app and run the update steps below, including `./install.sh`. The new interface needs PyObjC. Your saved measurements stay in place.
 
