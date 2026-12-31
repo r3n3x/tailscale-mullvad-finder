@@ -21,12 +21,15 @@ for name in [f"tcl{tk.TclVersion}", f"tk{tk.TkVersion}"]:
 PY
 uv pip install --python venv/bin/python -r requirements.txt
 venv/bin/python -B - <<'PY'
-import tkinter, sv_ttk, tailscale_mode
+import tkinter, sv_ttk, tailscale_mode, desktop, finder_info
+from pathlib import Path
+if not Path("finder.html").is_file():
+    raise SystemExit("Missing finder.html. Check the checkout.")
 root = tkinter.Tk()
 root.withdraw()
 sv_ttk.set_theme("light")
 root.update_idletasks()
-print("Tk", root.tk.call("info", "patchlevel"), "and app imports OK")
+print("Exit Finder", finder_info.VERSION, "WebKit, Tk", root.tk.call("info", "patchlevel"), "and app imports OK")
 root.destroy()
 PY
 echo "Run ./start.command to open the app."

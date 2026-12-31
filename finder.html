@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--side:#f3f5fa;--card:#fff;--ink:#18213a;--muted:#586580;--line:#e4e8f1;--accent:#5045d5;--btn:#5045d5;--tint:#e5e5ff;--hover:#f4f6fc;--selected:#eeefff;--green:#007757;--mint:#daf8ed;--warn:#a64c0a;--soft:#f8f9fc;--bar:#746af0;--sky:#edefff;--blue:#4441b5;--hero:#202456;--dim:#494e76;--sun:#ffcf91;--far:#c6c5fa;--mid:#9698ec;--near:#676cce;--pine:#363e91;--front:#242a68;--lake:#bbbff6;--rim:#fff;--shadow:#14193216}
+@media(prefers-color-scheme:dark){:root{--bg:#171922;--side:#11141d;--card:#242835;--ink:#f3f5ff;--muted:#abb5cc;--line:#303545;--accent:#b5afff;--btn:#5b50dd;--tint:#343059;--hover:#222636;--selected:#2b2b4a;--green:#5ee3b5;--mint:#163e38;--warn:#ffb881;--soft:#1c1f2c;--bar:#a49bff;--sky:#272b51;--blue:#c3c2ff;--hero:#f0efff;--dim:#c0c7ed;--sun:#fff4dc;--far:#464b8d;--mid:#373e80;--near:#282f68;--pine:#161d49;--front:#0e1331;--lake:#474e91;--rim:#aaaef3;--shadow:#0004}}
+*{box-sizing:border-box}body{margin:0;display:flex;height:100vh;background:var(--bg);color:var(--ink);font:13px -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-weight:530;border-radius:9px;padding:0 11px;height:33px}button:hover{background:var(--hover)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;pointer-events:none}button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+svg.ico{width:17px;height:17px;flex:none;vertical-align:middle}aside{background:var(--side);width:214px;flex:none;padding:23px 14px 14px;display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;margin:0 6px 29px;font-size:16px;letter-spacing:-.5px;font-weight:700}.brand small{display:block;font-size:11.5px;letter-spacing:.05px;color:var(--muted);font-weight:500;margin-top:2px}
+nav{display:grid;gap:3px}nav button{font-weight:500;border-radius:9px;justify-content:flex-start;height:36px;gap:10px;color:var(--ink);padding:0 10px}nav button:hover{background:var(--line)}nav button .ico{color:var(--muted)}nav button b{margin-left:auto;color:var(--muted);font-weight:450;font-size:12px}nav button.active{background:var(--tint);color:var(--accent);font-weight:640}nav button.active>*{color:inherit}
+.caption{color:var(--muted);font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:1.1px;margin:24px 10px 8px}.spacer{flex:1;min-height:14px}.network{padding:15px 9px 4px;border-top:1px solid var(--line);line-height:1.7}.network b{display:flex;align-items:center;gap:7px;font-size:13px}.network div{color:var(--muted);font-size:12px}.network button{height:24px;padding:3px;vertical-align:middle}.network .ico{width:15px}.dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}.good{color:var(--green)}.warn{color:var(--warn)}
+main{flex:1;min-width:0;display:flex;flex-direction:column;padding:21px 24px 0}
+.row{display:flex;align-items:center;gap:9px}.push{margin-left:auto}h1{font-size:23px;letter-spacing:-.7px;margin:0 0 1px;font-weight:690}#count{color:var(--muted);font-size:12px;margin:4px 0 0 2px}.control,.outline,select{height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;box-shadow:0 1px 3px var(--shadow)}.control{display:flex;gap:7px;padding:0 10px;align-items:center;color:var(--muted)}input[type=search]{background:transparent;border:0;outline:0;width:177px;color:var(--ink);-webkit-appearance:none}.control:focus-within{outline:2px solid var(--accent)}input::placeholder{color:var(--muted)}
+select{padding:0 26px 0 11px;-webkit-appearance:none;max-width:155px}.select{position:relative}.select svg{position:absolute;right:8px;top:9px;pointer-events:none}#refresh{padding:0;width:35px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--sky);color:var(--hero);border-radius:17px;flex:none;margin:18px 0 15px;height:171px;padding:18px 22px;display:flex;align-items:center}
+#art{position:absolute;inset:0 0 0 auto;height:100%;width:70%;z-index:-1;mask-image:linear-gradient(to right,transparent,black 40%)}.hero h2{font-size:25px;line-height:1.2;letter-spacing:-.7px;margin:7px 0 3px;display:flex;align-items:center;gap:9px}.hero .sub{color:var(--dim);font-weight:500;font-size:13px}.hero .row{margin-top:15px}.hero button{height:32px;border-radius:9px}.hero .outline{color:var(--ink);border:1px solid var(--shadow)}.state{display:flex;align-items:center;gap:6px;font-weight:650;font-size:12px;color:var(--blue)}.state.on{color:var(--green)}.state .ico{width:16px}.primary,.primary:hover{background:var(--btn);color:white;box-shadow:0 2px 5px #352b761c}.primary:hover{filter:brightness(1.1)}
+.tools{flex:none;gap:8px;min-height:37px;margin-bottom:12px}.tools button{font-size:12.5px}.tools label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;cursor:pointer}.toggle{width:30px;height:18px;border-radius:20px;background:var(--muted);appearance:none;margin:0;padding:3px;cursor:pointer}.toggle:after{content:'';display:block;width:12px;height:12px;border-radius:50%;background:#fff}.toggle:checked{background:var(--btn)}.toggle:checked:after{transform:translateX(12px)}
+#stop{color:var(--warn)}[hidden]{display:none!important}.tablewrap{flex:1;overflow:auto;min-height:90px;border:1px solid var(--line);border-radius:14px;position:relative}table{border-spacing:0;width:100%;text-align:left;white-space:nowrap;font-size:12.5px}th{position:sticky;top:0;z-index:2;background:var(--soft);border-bottom:1px solid var(--line);font-size:11.5px;height:35px;color:var(--muted);font-weight:590}
+th,td{padding:0 8px}th button{height:29px;font:inherit;gap:3px;padding:0 2px}th button:hover,th .active{color:var(--accent)}td{height:49px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{padding-left:13px;padding-right:2px;width:30px}td:last-child,th:last-child{padding-right:10px}tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:hover{background:var(--hover)}tr[aria-selected=true]{background:var(--selected)!important}tr.live td:first-child{box-shadow:inset 3px 0 var(--green)}input[type=checkbox]:not(.toggle){margin:0;accent-color:var(--btn);width:14px;height:14px;cursor:pointer;vertical-align:middle}.flag{font-size:21px;line-height:1.2}.loc{font-weight:600;font-size:13px;max-width:154px;text-overflow:ellipsis;overflow:hidden}td small{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);font-weight:420}.host{font:12px ui-monospace,Menlo,monospace;letter-spacing:-.35px}.host small{font:11px -apple-system;color:var(--green);letter-spacing:0;display:flex;gap:5px;align-items:center}.host small .dot{width:6px;height:6px}.num{font-weight:600}.na{color:var(--muted)}.bar{width:54px;display:block;background:var(--line);border-radius:5px;height:4px;margin-top:5px}.bar i{display:block;height:100%;border-radius:inherit;background:var(--bar)}.match{display:inline-flex;gap:5px;align-items:center;font-size:11.5px}.match .ico{width:13px;height:13px}.mini{width:25px;height:26px;padding:0;color:var(--muted)}.mini .ico{width:16px;height:16px}.mini.starred{color:#bd8013}.mini:hover{color:var(--accent);background:var(--tint)}.rank{font-weight:600}.top{background:var(--tint);padding:3px 7px;border-radius:6px;color:var(--accent)}.nowrap{white-space:nowrap}.center{text-align:center}.date{font-size:12px}.date small{font-size:11px}.col-exit{max-width:129px;overflow:hidden;text-overflow:ellipsis}
+footer{min-height:43px;gap:10px;color:var(--muted);font-size:11.5px}#note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}footer button{height:26px;color:var(--accent);font-size:12px;padding:0 5px}#time{flex:none}
+dialog{background:var(--bg);color:var(--ink);width:min(500px,90vw);max-height:85vh;padding:22px;border:1px solid var(--line);border-radius:19px;box-shadow:0 25px 80px #0003}
+dialog::backdrop{background:#141a3544;backdrop-filter:blur(4px)}h3{margin:0;font-size:18px;letter-spacing:-.45px}dialog p{line-height:1.55;color:var(--muted);-webkit-user-select:text}dialog .record{padding:13px 0;border-top:1px solid var(--line);line-height:1.8}dialog small{display:block;color:var(--muted);font-size:12px;-webkit-user-select:text}
+#empty{text-align:center;color:var(--muted);padding:44px 10px}#empty strong{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
+@media(max-width:1180px){aside{width:188px;padding-inline:9px}main{padding:16px 16px 0}input[type=search]{width:135px}.tools{gap:6px}.tools button{padding:0 8px}.loc{max-width:120px}th,td{padding:0 6px}.brand{font-size:15px}nav button{font-size:12px}.tools label{font-size:11.5px}.hero{height:154px}}
+@media(max-width:1055px){aside{width:172px}nav button{gap:6px;padding:0 7px}.brand{margin-inline:4px}.brand svg{width:28px}.tools button .ico{display:none}h1{font-size:20px}#count{display:none}.loc{max-width:100px}td,th{padding:0 5px}.hero h2{font-size:22px}}
+@media(max-height:720px){.hero{height:135px;margin:10px 0}.hero .row{margin-top:9px}.hero h2{font-size:21px}.brand{margin-bottom:15px}.caption{margin-top:15px}nav button{height:31px}td{height:44px}aside{padding-top:16px}.tools{margin-bottom:8px}}
+@media(max-width:1250px){.col-exit,.col-count{display:none}.host{font-size:11.5px}}
+@media(max-width:1100px){.col-rank,td:nth-child(11){display:none}.mini{width:22px}.host{font-size:11.5px}.flag{font-size:18px}.row{gap:6px}.hero .row{gap:9px}}
+@media(max-width:1010px){.col-pingip,td:nth-child(7){display:none}.tools button{font-size:12px}.tools label{font-size:11px}}
+@media(prefers-contrast:more){:root{--line:var(--muted)}}
+#regions .suggested{height:48px}
+.suggested span{text-align:left;line-height:1.3}
+.suggested small{display:block;color:var(--accent);font-size:10.5px;font-weight:600}
+#modal:has(#about){width:min(632px,92vw);padding:24px 26px}
+#about{display:grid;grid-template-columns:1.06fr 1fr;gap:18px;padding:17px;background:var(--soft);border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.miniBrand{display:flex;align-items:center;gap:10px;font-size:16px}
+.miniBrand small{font-size:12px;margin-top:2px}
+#about p{font-size:12.5px;margin:12px 0 4px}
+#about strong,dialog b{color:var(--ink)}
+.external{display:inline;height:auto;font-size:inherit;padding:0;color:var(--accent);border-radius:3px}
+.external:hover{text-decoration:underline}
+#about .external{font-size:12px}
+#versions{border-left:1px solid var(--line);padding-left:16px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:12px;color:var(--muted)}
+#versions div{display:flex;align-items:center;justify-content:space-between}
+#versions span{font-size:11.5px}
+#modal h4{font-size:14px;margin:20px 0 5px}
+#modal h4+p{margin-top:6px}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:13px 0;font-weight:570}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-size:17px;line-height:1}
+details[open] summary:after{content:'−'}
+details[open] summary{color:var(--accent)}
+details p{margin:0 0 12px}
+</style></head>
+<body>
+<aside><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".8" y2="1"><stop stop-color="#877aff"/><stop offset="1" stop-color="#4433c7"/></linearGradient></defs><rect width="36" height="36" rx="11" fill="url(#logo)"/><path d="M6 24 14 11 18 18 22 9 31 25H6" fill="#c6c2ff"/><path d="M5 26 13 17 17 22 23 15 31 26" fill="white"/><circle cx="10" cy="9" r="2" fill="white"/></svg><div>Exit Finder<small>Tailscale × Mullvad</small></div></div>
+<nav id="library"></nav><div class="caption">Regions</div><nav id="regions"></nav><div class="spacer"></div>
+<nav><button id="history"></button><button id="help"></button></nav><div style="height:14px;flex:none"></div>
+<div class="network"><b id="ts"></b><div>Connection IPv4</div><div id="addr" class="row"></div></div></aside>
+<main>
+<header class="row"><h1 id="title">All locations</h1><span id="count"></span>
+<div class="control push"><span id="magnify"></span><input id="search" type="search" aria-label="Search exit nodes" placeholder="Search exits  ⌘F"></div>
+<div class="select"><select id="country" aria-label="Filter by country"><option>All countries</option></select></div>
+<button id="refresh" class="outline" title="Refresh exit list"></button></header>
+<section class="hero"><svg id="art" aria-hidden="true" viewBox="0 0 760 180" preserveAspectRatio="none"></svg><div id="route" aria-live="polite"></div></section>
+<div class="tools row"><button class="primary" id="ping"></button><button class="outline" id="compare"></button><button class="outline" id="connect"></button>
+<button id="stop" class="outline" hidden>Stop</button>
+<label class="push" title="Temporarily use your normal internet route for all apps, then restore the Mullvad exit"><input type="checkbox" class="toggle" id="direct">Pause exit during ping</label></div>
+<div class="tablewrap"><table aria-label="Exit nodes"><thead id="thead"></thead><tbody id="rows"></tbody></table><div id="empty">Reading Tailscale…</div></div>
+<footer class="row"><span id="note" role="status" aria-live="polite">Checking connection…</span><button id="clear" hidden>Clear selection</button><span class="push" id="time"></span></footer>
+</main>
+<dialog id="modal"><div class="row"><h3 id="modalTitle"></h3><button id="close" class="mini push" aria-label="Close"></button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const icons={search:'M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',world:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',star:'M12 2l3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1Z',clock:'M21 12a9 9 0 1 1-2-6L21 8M21 3v5h-5M12 7v5l3 2',help:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',refresh:'M20 11a8 8 0 1 0-2 7M20 4v7h-7',down:'M7 10l5 5 5-5',ping:'M2 12h5l3-9 4 18 3-9h5',compare:'M3 5h17l-3-3m3 3-3 3M21 18H4l3-3m-3 3 3 3',power:'M12 2v10M6 5a9 9 0 1 0 12 0',download:'M12 2v13M7 10l5 5 5-5M4 16v4h16v-4',check:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 12l2.5 2.5 4.5-5',eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',hide:'M3 3l18 18M8 5Q16 2 22 12l-3 4M15 19Q7 22 2 12l3-4',x:'M6 6l12 12M6 18 18 6',info:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 11v6M12 7h.01',ok:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7 12l3.5 3.5L17 9',diff:'M12 3 2 21h20ZM12 9v5M12 17h.01',tested:'M3 19h18M5 15v-4M10 15V5m5 10V8m5 7V3',copy:'M8 8h12v13H8ZM4 16V3h12',pin:'M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',Africa:'M6 3l9 1 3 6 4-1-5 7-3 6-3-2-2-8-5 1-2-5Z',Asia:'M2 5l7-2 7 2 5-1 1 4-4-1-1 6-4 2 3 5-6-5-2 4-3-7-4-2Z',Europe:'M3 19l1-5 5-1-3-4 4 1 5-8 4 2-4 7 6-1 1 7-6-1-2 4-4-5-3 5ZM3 8V6',Oceania:'M2 12l7-6 3 2 2-3 4 10-3 4-5-3-7 2Z M22 15l-2 5', 'North America':'M2 4l6-1 3 3 4-3 2 6 4 1-7 5 1 6-6-4-3-8-4 1ZM19 3h3l-1 3','South America':'M8 2l6 2 1 3 6 3-4 6-5 6-2-6 1-4-6-4Z'};
+function icon(n,fill=false){return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="'+(fill?'currentColor':'none')+'"><path d="'+(icons[n]||icons.pin)+'"/></svg>'}
+function landscape(){
+let seed=1203;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+let art='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--far)"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--rim)"/><stop offset="1" stop-color="var(--lake)"/></linearGradient></defs><rect width="760" height="180" fill="url(#fade)"/>';
+let circle=(x,y,r,c,alpha=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+alpha+'"/>';
+for(let i=0;i<70;i++)art+=circle(220+rand()*540,rand()*100,rand()*.92,'white',rand()*.8);
+for(let i=4;i>=0;i--)art+=circle(505,71,26+i*12,'var(--sun)',i?.12:1);
+function shape(points,color,noise,trees=0){
+let line='M0 185 ',forest='';
+for(let i=1;i<points.length;i++){
+ let [a,b]=points[i-1],[c,d]=points[i];
+ for(let x=a;x<c;x+=2){
+ let y=b+(d-b)*(x-a)/(c-a)+noise*(rand()-.5);
+ line+='L'+x+' '+y.toFixed(1);
+ if(trees&&rand()>.28){let h=trees*(.16+rand()*.84)*(1+Math.abs(x-440)/370),w=h*.16;
+ forest+='M'+x+' '+(y+3)+'l-'+w+' 0 '+w*.45+' -'+h*.33+'h-'+w*.22+'l'+w*.77+' -'+h*.77+' '+w*.75+' '+h*.77+'h-'+w*.24+'l'+w*.49+' '+h*.33+'Z '}
+ }}
+ art+='<path d="'+line+'L762 185Z" fill="var(--'+color+')"/><path d="'+forest+'" fill="var(--'+color+')"/>'
+}
+shape([[0,108],[220,88],[245,92],[315,54],[332,63],[370,45],[400,64],[415,61],[460,85],[480,80],[504,91],[561,51],[588,67],[635,32],[690,61],[740,29],[764,37]],'far',4);
+shape([[0,118],[229,86],[274,103],[351,67],[421,98],[455,93],[487,108],[543,78],[560,84],[594,57],[627,79],[690,48],[764,85]],'mid',3);
+shape([[0,119],[240,104],[300,95],[350,107],[399,93],[460,119],[523,114],[585,93],[624,99],[716,60],[764,52]],'near',2,4);
+art+='<rect x="0" y="122" height="60" width="760" fill="url(#water)"/>';
+for(let i=0;i<110;i++)art+='<rect x="'+(430+rand()*174)+'" y="'+(122+rand()*58)+'" width="'+(rand()*27)+'" height="1" fill="var(--rim)" opacity=".45"/>';
+shape([[0,136],[247,107],[300,117],[319,110],[370,129],[428,136],[462,144],[504,148],[514,185],[765,185]],'pine',1,10);
+shape([[0,186],[558,185],[582,152],[636,144],[700,114],[764,92]],'pine',2,17);
+shape([[0,170],[268,139],[336,162],[355,158],[426,180],[465,191],[562,183],[615,172],[682,159],[764,122]],'front',2,24);
+art+='<path d="M335 104Q461 -12 633 84" stroke="var(--rim)" stroke-width="1.7" stroke-dasharray="4 5" fill="none"/>';
+for(let [x,y] of [[335,104],[633,84]])art+=circle(x,y,13,'white',.25)+circle(x,y,7,'white')+circle(x,y,4,'#5647e5');
+$('art').innerHTML=art
+}
+landscape();
+let nodes=[],records={},recent=[],route={},view='Choose region',chosen=new Set(),stars=new Set(),shown=[],busy=false,anchor='',sort='ping',desc=false,reveal=false,loaded=false,failed={},batch=[],noteText='';
+let recommended='',locating=true,manual=false;
+function defaultView(){
+ return recommended&&nodes.some(n=>n.region===recommended)?recommended:'Choose region'
+}
+function recommendRegion(data){
+ locating=!!data.checking;
+ recommended=data.region||'';
+ if(!manual&&!busy&&!chosen.size){
+   const next=defaultView();
+   if(view!==next){view=next;filter(true);return}
+ }
+ draw()
+}
+const send=(cmd,extra={})=>window.webkit.messageHandlers.finder.postMessage(JSON.stringify({cmd,...extra}));
+const flag=code=>/^[A-Z]{2}$/.test(code)?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'';
+const stamp=(sec)=>new Date(sec*1000).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const match=ip=> !ip||!route.ip?'Unknown':ip==route.ip?'Same IP':'Different IP';
+const badge=ip=>{let label=match(ip),same=label==='Same IP',diff=label==='Different IP';return '<span class="match '+(same?'good':diff?'warn':'na')+'">'+icon(same?'ok':diff?'diff':'help')+label+'</span>'};
+function notice(msg){noteText=msg;$('note').textContent=msg;$('note').title=msg}
+function modal(title,body){$('modal').scrollTop=0;$('modalTitle').textContent=title;$('body').innerHTML=body;if(!$('modal').open)$('modal').showModal()}
+function connection(data){
+ if(JSON.stringify(route)===JSON.stringify(data))return;
+ route=data; const on=route.online&&!route.direct, name=route.name||'',loc=nodes.find(n=>n.name===name);
+ $('ts').innerHTML='<span class="dot '+(route.error?'warn':'good')+'"></span>'+(route.error?'Check Tailscale':'Tailscale connected');
+ address();
+ $('route').innerHTML='<div class="state '+(on?'on':'')+'">'+icon(on?'check':'world')+(route.error?'Connection unavailable':on?'Location-Based Exit Node Connection Active':route.direct?'No exit selected':'Exit offline')+'</div><h2>'+esc(loc?loc.city+', '+loc.country:route.direct?'Direct connection':name||'Check Tailscale')+'</h2><div class="sub">'+esc(route.error?'Open Tailscale to check your connection':route.direct?'Traffic uses your normal internet route':name)+'</div><div class="row"><button class="primary" id="download">'+icon('download')+'Test current download</button>'+(route.mullvad?'<button class="outline" id="disconnect">'+icon('power')+'Disconnect exit</button>':'')+'</div>';
+ $('download').onclick=()=>send('download');if($('disconnect'))$('disconnect').onclick=()=>send('disconnect',{name});
+ draw()
+}
+function address(){
+ $('addr').innerHTML='<span>'+(route.ip?(reveal?esc(route.ip):'••• . ••• . ••• . •••'):'Unknown')+'</span><button class="push" aria-label="Toggle IP visibility">'+icon(reveal?'hide':'eye')+'</button>';
+ $('addr').querySelector('button').onclick=()=>{reveal=!reveal;address()}
+}
+function catalog(data){
+ nodes=data.map(([name,country,city,code,region])=>({name,country,city,code,region}));
+ let prev=route;route={};if(prev.name)connection(prev);else route=prev;
+ if(!['All locations','Favorites','Tested'].includes(view)&&!nodes.some(n=>n.region===view))view=defaultView();
+ if(!manual&&!busy&&!chosen.size)view=defaultView();
+ filter(false)
+}
+function results({records:list,recent:log}){
+ recent=log;records={};
+ for(const [kind,n,when,ip,val,count,exit] of list){(records[n]??={})[kind]={when,ip,val,count,exit}}
+ filter(false)
+}
+function subset(n){return view==='All locations'||view===n.region||view==='Favorites'&&stars.has(n.name)||view==='Tested'&&!!records[n.name]}
+function filter(reset=true){
+ const countries=[...new Set(nodes.filter(subset).map(n=>n.country))].sort(),old=$('country').value;
+ $('country').innerHTML=['All countries',...countries].map(c=>'<option>'+esc(c)+'</option>').join('');
+ if(!reset&&countries.includes(old))$('country').value=old;
+ if(reset){$('search').value='';chosen.clear();anchor='';document.querySelector('.tablewrap').scrollTop=0}
+ draw()
+}
+function nav(){
+ let groups={};for(let n of nodes)groups[n.region]=(groups[n.region]||0)+1;
+ function link(name,ico,count){
+ if(name===recommended)return '<button class="suggested '+(view===name?'active':'')+'" data-view="'+esc(name)+'" title="Based on your public connection IPv4">'+icon(ico)+'<span>'+esc(name)+'<small>Recommended</small></span><b>'+count+'</b></button>';
+ return '<button class="'+(view===name?'active':'')+'" data-view="'+esc(name)+'">'+icon(ico)+esc(name)+'<b>'+count+'</b></button>'}
+ $('library').innerHTML=link('All locations','world',nodes.length)+link('Favorites','star',nodes.filter(n=>stars.has(n.name)).length)+link('Tested','tested',nodes.filter(n=>records[n.name]).length);
+ $('regions').innerHTML=Object.keys(groups).sort().map(g=>link(g,g,groups[g])).join('');
+ $('title').textContent=view==='Choose region'&&locating?'Finding your region…':view
+}
+const cols=[['city','Location'],['name','Exit node'],['ping','Ping'],['count','Replies'],['exit','Exit during ping'],['pingip','Ping IP'],['speed','Mbps'],['date','Last speed test'],['speedip','Speed IP'],['rank','Rank']];
+function draw(){
+ nav();const q=$('search').value.toLowerCase().trim(),c=$('country').value;
+ const ranked=nodes.filter(n=>match(records[n.name]?.speed?.ip)==='Same IP').sort((a,b)=>records[b.name].speed.val-records[a.name].speed.val);
+ const ranks=new Map(ranked.map((n,i)=>[n.name,i+1]));
+ shown=nodes.filter(n=>subset(n)&&(!c||c==='All countries'||n.country===c)&&[n.name,n.city,n.country].join(' ').toLowerCase().includes(q)).map(n=>{
+ let {ping:p,speed:s}=records[n.name]||{};return {...n,p,s,ping:p?.val,count:p?.count,exit:p?.exit,pingip:p?match(p.ip):null,speed:s?.val,date:s?.when,speedip:s?match(s.ip):null,rank:ranks.get(n.name)}
+ });
+ shown.sort((a,b)=>{let x=a[sort],y=b[sort];return (x==null)-(y==null)||((x==null?0:typeof x==='number'?x-y:x.localeCompare(y))*(desc?-1:1))||a.country.localeCompare(b.country)||a.city.localeCompare(b.city)||a.name.localeCompare(b.name)});
+ let visible=new Set(shown.map(n=>n.name));chosen=new Set([...chosen].filter(n=>visible.has(n)));
+ $('count').textContent=view==='Choose region'?'':shown.length+' exits';
+ $('thead').innerHTML='<tr><th><input type="checkbox" aria-label="Select visible exits" id="all"></th>'+cols.map(([k,l])=>'<th class="col-'+k+'"><button data-sort="'+k+'" class="'+(sort===k?'active':'')+'">'+l+(sort===k?(desc?' ↓':' ↑'):'')+'</button></th>').join('')+'<th></th></tr>';
+ $('all').onchange=e=>{chosen=new Set(e.target.checked?shown.map(n=>n.name):[]);sync()};
+ const blank='<span class="na">—</span>',maxSpeed=Math.max(1,...shown.map(n=>n.speed||0));
+ $('rows').innerHTML=shown.map((n,i)=>{
+ let active=route.mullvad&&route.name===n.name,star=stars.has(n.name),p=n.p,s=n.s;
+ let latency=n.ping==null?(p?'No reply':blank):'<span class="num">'+n.ping.toFixed(1)+' ms</span><span class="bar"><i style="width:'+Math.min(100,Math.max(7,100*n.ping/(n.ping+55)))+'%;background:var('+(n.ping<60?'--green':n.ping<150?'--bar':'--warn')+')"></i></span>';
+ let date=s?stamp(s.when).split(/, | at /):[];
+ return '<tr tabindex="0" class="'+(active?'live':'')+'" data-i="'+i+'"><td><input type="checkbox" tabindex="-1" aria-label="Select '+esc(n.name)+'"></td><td><div class="row"><span class="flag">'+flag(n.code)+'</span><div><div class="loc" title="'+esc(n.city)+'">'+esc(n.city)+'</div><small>'+esc(n.country)+'</small></div></div></td><td class="host">'+esc(n.name)+(active?'<small><span class="dot"></span>'+(route.online?'Active':'Offline')+'</small>':'')+'</td><td>'+latency+'</td><td class="col-count">'+(p?n.count+'/3':blank)+'</td><td class="col-exit">'+(p?esc(n.exit==='No exit selected'?'Direct':n.exit):blank)+'</td><td>'+(p?badge(p.ip):blank)+'</td><td>'+(s?'<b class="num">'+s.val.toFixed(2)+'</b><span class="bar"><i style="width:'+Math.max(5,s.val/maxSpeed*100)+'%"></i></span>':failed[n.name]?'Failed':blank)+'</td><td class="date">'+(s?esc(date[0])+'<small>'+esc(date[1])+'</small>':blank)+'</td><td>'+(s?badge(s.ip):blank)+'</td><td>'+(n.rank?'<span class="rank '+(n.rank<=3?'top':'')+'">'+n.rank+'</span>':blank)+'</td><td><button class="mini '+(star?'starred':'')+'" data-star title="Toggle favorite" aria-label="Toggle favorite" aria-pressed="'+star+'">'+icon('star',star)+'</button><button data-info class="mini" title="Test details" aria-label="Test details">'+icon('info')+'</button></td></tr>'
+ }).join('');
+ $('empty').hidden=shown.length>0;
+ $('empty').innerHTML=nodes.length?'<strong>No exits here</strong>'+(view==='Favorites'?'Click the star beside a server to save it.':'Try another filter or clear your search.'):'<strong>Waiting for exits</strong>Check Tailscale and your Mullvad access, then refresh.';
+ if(view==='Choose region'&&nodes.length){
+   $('empty').innerHTML=locating?'<strong>Checking your connection region…</strong>You can also select a region in the sidebar.':'<strong>Choose a region in the sidebar</strong>We could not match your connection to an available region. Choose All locations for the full list.';
+ }
+ sync()
+}
+function sync(){
+ [...$('rows').children].forEach((tr,i)=>{let checked=chosen.has(shown[i].name);tr.setAttribute('aria-selected',checked);tr.querySelector('input').checked=checked});
+ const k=chosen.size; $('all').checked=k&&k===shown.length;$('all').indeterminate=k&&k<shown.length;
+ $('ping').innerHTML=icon('ping')+(k?'Ping selected ('+k+')':'Ping visible');
+ $('compare').innerHTML=icon('compare')+'Compare selected';
+ $('connect').innerHTML=icon('power')+'Connect';
+ let locked=busy||!route.name;
+ $('ping').disabled=locked||!shown.length;$('connect').disabled=locked||k!==1||chosen.has(route.name);$('compare').disabled=locked||!k;
+ $('direct').disabled=busy;$('clear').hidden=!k;$('clear').textContent='Clear '+k+' selected';
+ $('stop').hidden=!busy;$('refresh').disabled=busy;
+ if($('download'))$('download').disabled=locked;if($('disconnect'))$('disconnect').disabled=locked;
+}
+function details(n){
+ let record=records[n.name]||{};
+ let body='<p>'+flag(n.code)+' '+esc(n.city)+', '+esc(n.country)+(n.rank?' &nbsp; · &nbsp; Rank '+n.rank:'')+'</p>';
+ for(let [kind,label] of [['ping','Ping'],['speed','Download']]){
+ let v=record[kind];
+ body+='<div class="record"><b>'+label+' &nbsp; '+(!v?'No test yet':v.val==null?'No reply':+v.val.toFixed(2)+(kind==='speed'?' Mbps':' ms'))+'</b>';
+ if(v)body+='<small>'+stamp(v.when)+' &nbsp; · &nbsp; '+esc(v.ip||'Unknown IPv4')+' &nbsp; · &nbsp; '+match(v.ip)+'</small>'+(kind==='ping'?'<small>Route &nbsp; '+esc(v.exit)+' &nbsp; · &nbsp; '+v.count+'/3 replies</small>':'');
+ body+='</div>'
+ }
+ body+='<div class="row"><button id="copy" class="outline">'+icon('copy')+'Copy hostname</button></div>';
+ modal(n.name,body);$('copy').onclick=()=>{send('copy',{name:n.name});$('modal').close()}
+}
+function selectRow(i,e){
+ let n=shown[i],multi=e.metaKey||e.ctrlKey||e.target.tagName==='INPUT';
+ if(e.shiftKey&&shown.some(x=>x.name===anchor)){
+ let a=shown.findIndex(x=>x.name===anchor);if(!multi)chosen.clear();
+ for(let j=Math.min(i,a);j<=Math.max(i,a);j++)chosen.add(shown[j].name)
+ }else{let was=chosen.has(n.name);if(!multi)chosen.clear();if(was&&multi)chosen.delete(n.name);else chosen.add(n.name);anchor=n.name}
+ sync()
+}
+$('rows').onclick=e=>{
+ let tr=e.target.closest('tr');if(!tr)return;let i=+tr.dataset.i,n=shown[i];
+ if(e.target.closest('[data-star]')){if(stars.has(n.name))stars.delete(n.name);else stars.add(n.name);send('stars',{names:[...stars]});filter(false);return}
+ if(e.target.closest('[data-info]'))return details(n);
+ selectRow(i,e)
+};
+$('rows').ondblclick=e=>{let tr=e.target.closest('tr');if(tr&&!e.target.closest('button,input'))send('copy',{name:shown[+tr.dataset.i].name})};
+$('rows').onkeydown=e=>{if(e.target.tagName!=='TR')return;let i=+e.target.dataset.i;
+ if(e.key==='Enter')details(shown[i]);if(e.key===' '){e.preventDefault();selectRow(i,{target:e.target,metaKey:true})}
+ if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();$('rows').children[i+(e.key==='ArrowDown'?1:-1)]?.focus()}};
+$('thead').onclick=e=>{let k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:['date','speed','count'].includes(k);sort=k;draw();document.querySelector('.tablewrap').scrollTop=0}};
+document.querySelector('aside').onclick=e=>{let v=e.target.closest('[data-view]')?.dataset.view;if(v){manual=true;view=v;filter()}};
+document.addEventListener('keydown',e=>{if($('modal').open)return;
+ if(e.metaKey&&e.key==='f'){e.preventDefault();$('search').focus();$('search').select()}
+ if(e.target!==$('search')&&e.metaKey&&e.key==='c'&&chosen.size===1)send('copy',{name:[...chosen][0]});
+ if(e.key==='Escape'){chosen.clear();sync()}
+});
+function favorites(items){stars=new Set(items);if(nodes.length)filter(false)}
+function refreshed({count,error}){loaded=true;$('time').textContent='Updated '+new Date().toLocaleTimeString('en-GB');if(!busy)notice(error||count+' relay addresses matched  ·  ⌘ or Shift to select multiple exits')}
+function begin(title){busy=true;notice(title+'…');sync()}
+function finish({result:r,error}){
+ busy=false;
+ if(error){notice(error);modal('Test or action interrupted','<p>'+esc(error)+'</p>')}
+ else if(typeof r==='string'){notice(r)}
+ else if(r?.batch){failed=r.failed;batch=Object.entries(r.batch).sort((a,b)=>b[1]-a[1]);sort='speed';desc=true;
+ notice((r.stopped?'Stopped':'Finished')+'   ·   '+batch.length+' verified   ·   '+Object.keys(failed).length+' failed   ·   Restored '+r.route);
+ modal('Comparison results','<p>'+esc(noteText)+'</p>'+batch.map(([name,v],i)=>'<div class="record">'+(i+1)+'. &nbsp; '+esc(name)+' &nbsp; <b>'+v.toFixed(2)+' Mbps</b></div>').join('')+Object.entries(failed).map(([name,err])=>'<div class="record">'+esc(name)+'<small>'+esc(err)+'</small></div>').join(''))
+ }else if(r?.ping!=null){document.querySelector('.tablewrap').scrollTop=0;sort='ping';desc=false;notice((r.stopped?'Stopped':'Finished')+'   ·   '+r.ping+' tested   ·   '+r.replied+' replied'+(r.restored?'   ·   Restored '+r.restored:''))}
+ sync()
+}
+$('clear').onclick=()=>{chosen.clear();sync()};$('note').onclick=()=>modal('Status','<p>'+esc(noteText)+'</p>');
+$('close').innerHTML=icon('x');$('close').onclick=()=>$('modal').close();
+$('magnify').innerHTML=icon('search');document.querySelector('.select').insertAdjacentHTML('beforeend',icon('down'));
+$('refresh').innerHTML=icon('refresh');$('refresh').onclick=()=>{notice('Refreshing exits…');send('refresh')};
+$('search').oninput=$('country').onchange=()=>{manual=true;if(view==='Choose region')view='All locations';filter(false);document.querySelector('.tablewrap').scrollTop=0};
+$('ping').onclick=()=>send('ping',{names:chosen.size?[...chosen]:shown.map(n=>n.name),direct:$('direct').checked});
+$('compare').onclick=()=>send('compare',{names:[...chosen]});$('connect').onclick=()=>send('connect',{names:[...chosen]});$('stop').onclick=()=>send('stop');
+$('history').innerHTML=icon('clock')+'Recent downloads';$('history').onclick=()=>modal('Recent downloads','<p>Last three manual tests through the current route at the time of each test.</p>'+recent.map(([t,n,v,ip])=>'<div class="record"><b>'+esc(n)+' &nbsp; '+v.toFixed(2)+' Mbps</b><small>'+stamp(t)+' · '+match(ip)+'</small></div>').join('')+(!recent.length?'No downloads yet.':''));
+const links = (key,text)=>'<button class="external" data-link="'+key+'">'+text+' ↗</button>';
+let versionState={installed:'…',latest:'Checking…',checking:true};
+function versionInfo(v){
+ versionState=v;
+ if(!$('versions'))return;
+ $('versions').innerHTML='<div>Installed <b>'+esc(v.installed)+'</b></div><div>Latest on GitHub <b>'+esc(v.latest)+'</b></div><div><span>'+esc(v.status||'')+'</span><button class="mini" title="Check GitHub again" aria-label="Check GitHub again" id="recheck">'+icon('refresh')+'</button></div>';
+ $('recheck').disabled=!!v.checking;
+ $('recheck').onclick=()=>send('version',{force:true})
+}
+$('body').addEventListener('click', e=>{
+ const link=e.target.closest('[data-link]');
+ if(link){e.preventDefault();send('link',{key:link.dataset.link})}
+});
+$('help').innerHTML=icon('help')+'Help &amp; About';
+$('help').onclick=()=>{
+ modal('Help & About',`
+ <section id="about">
+   <div class="intro">
+     <div class="miniBrand">${document.querySelector('.brand svg').outerHTML}<div><b>Exit Finder</b><small>Tailscale × Mullvad · macOS</small></div></div>
+     <p>Created by <strong>René F. Bernard</strong></p>
+     <div class="row">${links('project','GitHub repository')} ${links('profile','@rene05x on X')}</div>
+   </div>
+   <div id="versions" aria-live="polite"></div>
+ </section>
+ <h4>Getting started</h4>
+ <p>Start with the recommended region, then use <b>Ping visible</b> to find nearby candidates. Select a few rows with ⌘ or Shift and choose <b>Compare selected</b>. To keep a server active, select just that row and click <b>Connect</b>.</p>
+ <details><summary>How are regions chosen?</summary>
+ <p>Exit Finder groups servers by their Tailscale country code, falling back to the hostname prefix. A country belongs to one geographical region so you can test a smaller list. Unknown codes stay visible under Other / unknown.</p>
+ <p>The recommendation uses the public IPv4 advertised by this Mac’s Tailscale client, never the selected exit’s address as a lookup source. A local country table estimates your region. Only the table is downloaded. No address is submitted for lookup.</p>
+ <p>Shared networks, other VPNs or stale endpoints can affect the estimate. Distance is only a starting point. Pick another region at any time. Without a reliable match, choose a region yourself.</p>
+ </details>
+ <details><summary>When does the server list refresh?</summary>
+ <p>At launch and on Refresh, the app reads available exits from Tailscale and matches them with Mullvad’s public WireGuard directory for ping addresses. Tailscale determines which exits this Mac can actually use.</p>
+ <p>While open, the app checks Tailscale about every three seconds, more often during tests. Changes rebuild the regions and trigger a directory refresh, spaced about 20 seconds apart. If the directory is unreachable, cached addresses can be used for seven days. Unmatched exits remain visible.</p>
+ </details>
+ <details><summary>What do ping and download tests measure?</summary>
+ <p>Ping sends three probes per matched public address through your current route. Lower median milliseconds are better. Missing replies can mean blocked ICMP. <b>Pause exit during ping</b> temporarily uses the normal internet route for all apps, which may expose your regular public IP.</p>
+ <p><b>Test current download</b> measures the active route regardless of selection. <b>Compare selected</b> changes the entire Mac’s route, verifies each exit and downloads 10 MiB per test from OVH. Higher Mbps is better for this path. Other destinations may differ.</p>
+ <p>Use Stop or quit normally to restore the original selection. Avoid manually switching exits during tests. If interrupted, check Tailscale and reopen Finder for recovery. Disconnect exit keeps Tailscale running.</p>
+ </details>
+ <details><summary>Saved results, IP labels and privacy</summary>
+ <p>Test times use local time. A failed retest can leave the last successful speed displayed. Only speeds from the same connection IPv4 receive a rank. A changing ISP address can make an earlier test show Different IP. Unknown means a consistent address was unavailable.</p>
+ <p>Select ⓘ to see details, including saved IPs. Results and IPs stay in this Mac’s Application Support folder. Recent downloads lists the last three manual tests. Star a server to save it and use ⌘F to search. Double-click to copy a hostname.</p>
+ </details>
+ <details><summary>About, updates and credits</summary>
+ <p>René F. Bernard created this independent Tailscale edition. It was inspired by ${links('upstream','Mullvad Server Finder by Lichiel Cruz')}. It is unaffiliated with Mullvad and Tailscale.</p>
+ <p>The installed version identifies the application code. Opening Help checks ${links('releases','GitHub releases')} for the latest stable version. If none exists, the public main revision is shown instead. Nothing is installed or published automatically.</p>
+ <p>IP geolocation by ${links('dbip','DB-IP')}, IP to Country Lite, under ${links('license','CC BY 4.0')}. The monthly country file is cached locally.</p>
+ </details>`);
+ versionInfo(versionState);
+ send('version')
+};
+draw();send('ready')
+</script></body></html>

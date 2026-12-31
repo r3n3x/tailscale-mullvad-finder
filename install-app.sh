@@ -16,11 +16,12 @@ venv/bin/python - "$stage" <<'PY'
 import plistlib, sys
 from pathlib import Path
 base = Path.cwd()
+version = (base / "VERSION").read_text().strip().split("-")[0]
 lib = Path(sys.base_prefix) / "lib/libpython3.13.dylib"
 if not lib.exists():
     sys.exit("Use the uv-managed Python from install.sh")
 info = dict(CFBundleName="Tailscale Mullvad Finder", CFBundlePackageType="APPL",
-            CFBundleExecutable="FinderLauncher", CFBundleVersion="1",
+            CFBundleExecutable="FinderLauncher", CFBundleVersion=version, CFBundleShortVersionString=version,
             CFBundleIdentifier="io.github.r3n3x.tailscale-mullvad-finder",
             FinderSourcePath=str(base), NSHighResolutionCapable=True,
             NSDocumentsFolderUsageDescription="Load the local Finder source and virtual environment.")

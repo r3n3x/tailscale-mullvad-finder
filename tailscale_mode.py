@@ -614,6 +614,13 @@ class Finder:
 
 
 def main():
+    # Older Dock installations import this module through a symlink.
+    import os
+    import sys
+    if os.environ.get("FINDER_CLASSIC") != "1":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from desktop import run as open_desktop
+        return open_desktop(sys.modules[__name__])
     root = tk.Tk()
     Finder(root)
     root.mainloop()

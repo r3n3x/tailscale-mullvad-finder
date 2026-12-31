@@ -1,1 +1,2 @@
 sv-ttk==2.6.1
+pyobjc-framework-WebKit==13.1
