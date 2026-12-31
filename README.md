@@ -8,6 +8,18 @@ This project began as a Tailscale adaptation of **[Mullvad Server Finder by Lich
 
 Upgrading from the original Tk interface? Quit the app and run the update steps below, including `./install.sh`. The new interface needs PyObjC. Your saved measurements stay in place.
 
+## Screenshots
+
+Exit Finder follows the macOS appearance automatically. Both screenshots use sample data with the connection IP hidden.
+
+### Light mode
+
+![Light mode showing the recommended region, an active Stockholm exit, ping times and download speeds](docs/screenshots/light.png)
+
+### Dark mode
+
+![Dark mode with three exit nodes selected for a speed comparison](docs/screenshots/dark.png)
+
 ## Before installing
 
 - A Mac with a graphical desktop. Tested on Apple silicon with Python 3.13, AppKit, WebKit and Tk 9. Intel Macs are unverified. Windows and Linux are unsupported.
