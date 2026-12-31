@@ -97,4 +97,4 @@ Maintainers and installation agents should read [AGENTS.md](AGENTS.md).
 
 ## License
 
-No separate reuse license has been granted for the new implementation at this time. Public visibility does not by itself grant permission to redistribute it. Contact [r3n3x](https://github.com/r3n3x) for permission. Upstream and dependency rights are unchanged.
+Tailscale Mullvad Finder is licensed under the [MIT License](LICENSE). Copyright © 2026 r3n3x.
