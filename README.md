@@ -1,4 +1,4 @@
-# Tailscale Mullvad Finder for macOS
+# Tailscale Mullvad Exit Node Finder (Ping-Test and Speed-Test) for macOS
 
 Find, test and select the Mullvad exit nodes available to this Mac through Tailscale. Filter by region or country, compare download speeds, and see which results came from your current connection. The Mullvad VPN desktop client is **not required**.
 
