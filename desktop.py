@@ -8,7 +8,7 @@ import time
 import objc
 import AppKit as A
 import WebKit as W
-from Foundation import NSObject, NSTimer
+from Foundation import NSObject, NSRunLoop, NSTimer
 import exit_benchmark as bench
 import measurements as store
 from regions import region_for
@@ -95,6 +95,8 @@ class Controller(NSObject):
         if self.busy:
             self.stop.set()
             self.closing=True
+            # AppKit waits in modal mode, where the default-mode timer never fires.
+            NSRunLoop.currentRunLoop().addTimer_forMode_(self.timer,A.NSModalPanelRunLoopMode)
             self.js('notice','Finishing safely before closing…')
             return A.NSTerminateLater
         return A.NSTerminateNow
@@ -289,7 +291,11 @@ class Controller(NSObject):
                 self.start("Disconnecting exit",lambda:bench.disconnect(node))
         elif cmd=='download':
             def test():
-                active,speed,when,ip=self.api.download(self.stop)
+                try:
+                    active,speed,when,ip=self.api.download(self.stop)
+                except InterruptedError:
+                    # A requested stop is not a failure and must not cancel a pending quit.
+                    return "Stopped"
                 return f"{active.name}   ·   {speed:.2f} Mbps   ·   {store.local_time(when)}"
             self.start("Downloading 10 MiB from OVH",test)
         elif cmd=='compare' and names:
